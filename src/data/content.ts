@@ -32,11 +32,13 @@ export interface LocalizedSiteContent {
     title: string;
     description: string;
     ogLocale: string;
+    ogImageAlt: string;
     jobTitle: string;
   };
   nav: {
     brand: string;
     brandSub: string;
+    liveWork: string;
     projects: string;
     experience: string;
     repos: string;
@@ -49,22 +51,22 @@ export interface LocalizedSiteContent {
   };
   hero: {
     kicker: string;
+    name: string;
     headline: string;
     intro: string;
     pills: string[];
-    ctaProjects: string;
-    ctaResume: string;
+    ctaLiveWork: string;
     ctaGithub: string;
-    ctaContact: string;
+    ctaTelegram: string;
+    ctaResume: string;
     portraitAlt: string;
-    statsLabels: {
-      repos: string;
-      stars: string;
-      since: string;
-      languages: string;
-    };
   };
   sections: {
+    liveWorkTitle: string;
+    liveWorkSub: string;
+    liveDemoBtn: string;
+    sourceCodeBtn: string;
+    caseStudyLink: string;
     caseStudiesTitle: string;
     caseStudiesSub: string;
     viewCaseStudy: string;
@@ -72,6 +74,7 @@ export interface LocalizedSiteContent {
     experienceTitle: string;
     experienceSub: string;
     educationTitle: string;
+    languagesTitle: string;
     reposTitle: string;
     reposSub: string;
     reposSearchPlaceholder: string;
@@ -86,8 +89,6 @@ export interface LocalizedSiteContent {
     reposEmpty: string;
     skillsTitle: string;
     skillsSub: string;
-    skillsColTool: string;
-    skillsColEvidence: string;
     aboutTitle: string;
     aboutSub: string;
     contactTitle: string;
@@ -95,12 +96,15 @@ export interface LocalizedSiteContent {
     copyEmail: string;
     copiedToast: string;
   };
+  curatedRepoDescriptions: Record<string, string>;
   experience: ExperienceItem[];
   education: EducationItem[];
   skills: SkillGroup[];
-  aboutParagraphs: string[];
+  aboutParagraph: string;
   contact: {
     emailLabel: string;
+    telegramLabel: string;
+    telegramCta: string;
     githubLabel: string;
     locationValue: string;
     locationLabel: string;
@@ -126,18 +130,20 @@ export interface LocalizedSiteContent {
 export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
   en: {
     seo: {
-      title: 'Parsa Bishe — Electrical Engineering (AUT), AI & Systems Software',
+      title: 'Parsa Bishe — Software Engineer, AI & Full-Stack (AUT)',
       description:
-        'Portfolio of Parsa Bishe (پارسا بیشه): B.Sc. Electrical Engineering at Amirkabir University of Technology, Software Specialist at Faraz Communications, PyTorch, VHDL, C++, and full-stack systems.',
+        'Parsa Bishe — Software Engineer & Electrical Engineering student at Amirkabir University (AUT). Building full-stack apps (Django, React), PyTorch AI & VHDL.',
       ogLocale: 'en_US',
-      jobTitle: 'Software Specialist & Electrical Engineering Undergraduate',
+      ogImageAlt: 'Parsa Bishe — Software Engineer and Electrical Engineering student at Amirkabir University of Technology',
+      jobTitle: 'Software Engineer & Electrical Engineering Student',
     },
     nav: {
       brand: 'Parsa Bishe',
       brandSub: 'parsa84-pb',
-      projects: 'Case Studies',
+      liveWork: 'Live Apps',
+      projects: 'Projects',
       experience: 'Experience',
-      repos: 'GitHub Index',
+      repos: 'Open Source',
       skills: 'Skills',
       about: 'About',
       contact: 'Contact',
@@ -146,41 +152,43 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       commandPaletteLabel: 'Command palette',
     },
     hero: {
-      kicker: 'Signal · Vision · Systems',
-      headline: 'Measurement-driven engineering from VHDL & bare-metal C to PyTorch and full-stack software.',
+      kicker: 'Open to software & AI engineering roles',
+      name: 'Parsa Bishe',
+      headline: 'Software Engineer & Electrical Engineering Student at AUT.',
       intro:
-        'I am Parsa Bishe, an Electrical Engineering (Electronics) undergraduate at Amirkabir University of Technology and Software Specialist at Faraz Communications. I build and benchmark models, cross-platform visualization tools, and low-level hardware systems where numbers decide.',
+        'I build and ship full-stack web applications with Django and React, train and deploy deep learning systems in PyTorch, and work down to C++, VHDL, and AVR hardware.',
       pills: [
-        'AUT Electrical Engineering',
+        'AUT Electrical Engineering · GPA 17.9/20',
         'Software Specialist @ Faraz Comm',
-        'Tehran / Karaj',
+        'Full-Stack · PyTorch · Systems',
       ],
-      ctaProjects: 'View Case Studies',
-      ctaResume: 'Resume (FA PDF)',
-      ctaGithub: 'GitHub @parsa84-pb',
-      ctaContact: 'Contact',
+      ctaLiveWork: 'Live Projects',
+      ctaGithub: 'GitHub',
+      ctaTelegram: 'Telegram',
+      ctaResume: 'Resume PDF',
       portraitAlt: 'Parsa Bishe at Naqsh-e Jahan Square, Isfahan',
-      statsLabels: {
-        repos: 'Public Repos',
-        stars: 'GitHub Stars',
-        since: 'On GitHub Since',
-        languages: 'Top Languages',
-      },
     },
     sections: {
-      caseStudiesTitle: 'Featured Case Studies',
+      liveWorkTitle: 'Live Web Applications',
+      liveWorkSub:
+        'Production and deployed web apps—running across Django, React, PyTorch, Hugging Face Spaces, Neon, Render, and Netlify.',
+      liveDemoBtn: 'Live Demo',
+      sourceCodeBtn: 'Source Code',
+      caseStudyLink: 'Case Study',
+      caseStudiesTitle: 'Featured Engineering & AI Projects',
       caseStudiesSub:
-        'Selected repositories with reproducible benchmarks, architectural trade-offs, and ablation results.',
+        'Technical deep dives with benchmarks, architecture breakdowns, and hardware designs.',
       viewCaseStudy: 'Read Case Study',
       viewRepo: 'Source on GitHub',
-      experienceTitle: 'Experience & Research',
+      experienceTitle: 'Experience, Research & Education',
       experienceSub:
-        'Industry engineering work, university research, and academic foundation at Tehran Polytechnic.',
+        'Industry engineering at Faraz Communications, undergraduate AI research, and academics at Tehran Polytechnic.',
       educationTitle: 'Education',
-      reposTitle: 'GitHub Engineering Index',
+      languagesTitle: 'GitHub Codebase Mix',
+      reposTitle: 'Curated Open Source',
       reposSub:
-        'Pre-rendered at build time from the GitHub API and updated daily via GitHub Actions. Filter or sort locally, or trigger a live refresh.',
-      reposSearchPlaceholder: 'Search repositories, languages, or topics...',
+        'Active repositories synced from GitHub and updated daily via GitHub Actions. Filter by language or refresh live.',
+      reposSearchPlaceholder: 'Search repositories or languages...',
       reposAllLanguages: 'All',
       reposSortLabel: 'Sort',
       reposSortUpdated: 'Recently Updated',
@@ -188,45 +196,52 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       reposSortAlpha: 'A–Z',
       reposSyncBtn: 'Sync live',
       reposSyncing: 'Syncing...',
-      reposSyncedPrefix: 'Snapshot:',
+      reposSyncedPrefix: 'Synced:',
       reposEmpty: 'No repositories match the current filter.',
-      skillsTitle: 'Practical Skills Matrix',
-      skillsSub:
-        'No arbitrary percentage bars—every tool listed here is tied to shipped repositories or production work.',
-      skillsColTool: 'Technology / Domain',
-      skillsColEvidence: 'Verified Usage',
-      aboutTitle: 'Engineering Approach',
-      aboutSub: 'How I debug, measure, and move across layers.',
+      skillsTitle: 'Tech Stack',
+      skillsSub: 'Tools and technologies used in shipped applications, research, and hardware labs.',
+      aboutTitle: 'About',
+      aboutSub: 'Background and focus areas.',
       contactTitle: 'Contact',
-      contactSub: 'Open to engineering collaborations, research discussions, and technical roles.',
+      contactSub: 'Reach out via email, Telegram, or GitHub for engineering work and research collaborations.',
       copyEmail: 'Copy email',
       copiedToast: 'Email copied to clipboard',
+    },
+    curatedRepoDescriptions: {
+      'parsa84-pb.github.io':
+        'Bilingual (EN/FA) personal engineering portfolio built with Astro, TypeScript, Tailwind CSS, and GitHub Actions.',
+      'classification-front':
+        'React + Vite + Ant Design frontend workspace for the multimodal PyTorch ensemble classifier.',
+      'Fashion-MNIST-MLP_ResNet-Evolution':
+        'PyTorch benchmark comparing MLPs against Pre-Activation ResNet + SE attention and channel pruning on Fashion-MNIST.',
+      'avr-parallel-led-controller':
+        'Dual-architecture parallel LED controller for ATmega32 with fixed-tick and event-driven Idle sleep scheduling.',
     },
     experience: [
       {
         role: 'Software Specialist (Co-op)',
         organization: 'Faraz Communications',
         orgUrl: 'https://farazcomm.com/',
-        period: 'Aug 2026 – Present (Mordad 1405)',
+        period: 'Aug 2026 – Present',
         location: 'Tehran',
         badge: 'Industry',
         points: [
-          'Cross-platform software testing and reliability validation across Windows and Linux environments.',
-          'Latency and GPU benchmarking to isolate rendering and compute bottlenecks under real workloads.',
-          'Static code analysis evaluation and engineering validation for offline mapping systems (MapLibre) and real-time spectrum/spectrogram visualization apps.',
+          'Cross-platform software testing and reliability validation across Windows and Linux.',
+          'GPU and latency benchmarking to pinpoint rendering and compute bottlenecks under load.',
+          'Static analysis evaluation and technical validation for offline mapping systems (MapLibre) and real-time spectrum/spectrogram apps.',
         ],
-        tags: ['Windows & Linux', 'GPU / Latency Benchmarking', 'MapLibre', 'Spectrum Visualization', 'Static Analysis'],
+        tags: ['Windows & Linux', 'GPU & Latency Profiling', 'MapLibre', 'Spectrum Visualization', 'Static Analysis'],
       },
       {
         role: 'Undergraduate Researcher',
-        organization: 'Amirkabir University of Technology (under Dr. Sharifian)',
+        organization: 'Amirkabir University of Technology (with Dr. Sharifian)',
         orgUrl: 'https://ee.aut.ac.ir/',
         period: '2026 – Present',
         location: 'Tehran',
         badge: 'Research',
         points: [
-          'Exploring multimodal fusion architectures, monocular/visual depth estimation, and federated learning protocols.',
-          'Focusing on empirical ablation setups, reproducible training scripts, and out-of-distribution robustness.',
+          'Working on multimodal fusion architectures, monocular depth estimation, and federated learning.',
+          'Building reproducible PyTorch training pipelines, ablation setups, and out-of-distribution robustness evaluations.',
         ],
         tags: ['Multimodal Fusion', 'Depth Estimation', 'Federated Learning', 'PyTorch'],
       },
@@ -235,48 +250,59 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       {
         degree: 'B.Sc. in Electrical Engineering — Electronics',
         institution: 'Amirkabir University of Technology (Tehran Polytechnic)',
-        period: 'Oct 2023 – Present (Mehr 1402)',
-        gpa: 'GPA: 17.85 / 20',
+        period: 'Oct 2023 – Present',
+        gpa: 'GPA: 17.9 / 20',
         highlights: [
           'Logic Circuits: 20/20 · Computer Architecture: 20/20 · Electronics II: 20/20',
           'Intro to Programming: 19.53/20 · Electronics I: 18.5/20',
-          'Coursework spans VHDL digital design, ATmega32 bare-metal C/Assembly, 90nm CMOS HSPICE simulation, and Altium Designer.',
+          'Labs and coursework covering VHDL digital design, ATmega32 C/Assembly, 90nm CMOS HSPICE simulation, and Altium PCB design.',
         ],
       },
       {
         degree: 'High School Diploma — Mathematics & Physics',
         institution: 'Shahid Soltani 3 High School (NODET / SAMPAD), Karaj',
-        period: '2020 – 2023 (1399–1402)',
+        period: '2020 – 2023',
         gpa: 'GPA: 19.51 / 20',
-        highlights: [
-          'National Organization for Development of Exceptional Talents (SAMPAD).',
-        ],
+        highlights: ['National Organization for Development of Exceptional Talents (SAMPAD).'],
       },
     ],
     skills: [
       {
-        domain: 'AI & Deep Learning',
+        domain: 'Full-Stack Web',
         items: [
           {
-            tool: 'PyTorch / Torchvision',
-            evidence: 'Pre-Act ResNet + SE (95.20% Fashion-MNIST), ResNet50/EffNet-B0/MobileNet-V3 ensemble, LSTM/GRU NLP pipeline',
+            tool: 'Django & Django REST Framework',
+            evidence: 'Production APIs, auth flows, Neon Postgres & S3 object storage integration across SalamatYar, EMC, and VisionEnsemble.',
           },
           {
-            tool: 'Computer Vision & Ablation',
-            evidence: 'YOLOv8 real-time face detection, Pearson-correlation channel pruning, OOD & MAX_LEN stress testing',
+            tool: 'React, Next.js, TypeScript & Astro',
+            evidence: 'Interactive frontends with Vite and Ant Design, plus static bilingual Astro + Tailwind sites.',
           },
         ],
       },
       {
-        domain: 'Systems & Benchmarking',
+        domain: 'AI & Deep Learning',
+        items: [
+          {
+            tool: 'PyTorch & Torchvision',
+            evidence: 'Soft-voting ensembles (ResNet50/EffNet-B0/MobileNet-V3), Pre-Act ResNet + SE, and LSTM/GRU text models.',
+          },
+          {
+            tool: 'Vision & Evaluation',
+            evidence: 'YOLOv8 face detection, channel correlation pruning, OOD benchmarks, and Hugging Face Spaces inference.',
+          },
+        ],
+      },
+      {
+        domain: 'Systems & Performance',
         items: [
           {
             tool: 'C / C++ & CMake',
-            evidence: 'Systems programming, performance profiling, and cross-platform builds on Linux & Windows',
+            evidence: 'Systems programming, cross-platform builds, and runtime profiling across Linux and Windows.',
           },
           {
-            tool: 'Profiling & Visualization',
-            evidence: 'GPU/latency benchmarking, MapLibre offline mapping & real-time spectrum/spectrogram validation at Faraz Comm',
+            tool: 'Benchmarking & Visualization',
+            evidence: 'GPU/latency diagnostics, MapLibre offline mapping, and real-time spectrogram tooling at Faraz Comm.',
           },
         ],
       },
@@ -285,145 +311,143 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
         items: [
           {
             tool: 'VHDL (Xilinx ISE / ISim)',
-            evidence: 'Synthesizable IEEE-754 FPU (Adder, Multiplier, Divider) and Hamming error-correction hardware',
+            evidence: 'Synthesizable 32-bit IEEE-754 FPU (Adder, Multiplier, Divider) and Hamming error-correction logic.',
           },
           {
-            tool: 'AVR (ATmega32) & Analog/PCB',
-            evidence: 'Fixed-tick & event-driven sleep-mode LED controller in bare-metal C/Assembly (Proteus); 90nm CMOS Op-Amp in HSPICE; Altium',
+            tool: 'AVR (ATmega32), HSPICE & Altium',
+            evidence: 'Bare-metal C/Assembly scheduling with Idle sleep modes, 90nm CMOS Op-Amp simulation, and PCB layout.',
           },
         ],
       },
       {
-        domain: 'Full-Stack Web',
+        domain: 'Infrastructure & Tooling',
         items: [
           {
-            tool: 'Django, DRF & Channels',
-            evidence: 'REST API + video frame caching for multimodal-ai-classifier; WebSockets project & e-commerce backend',
+            tool: 'Linux, Docker, Neon & GitHub Actions',
+            evidence: 'Containerized ML services, Neon Postgres + Object Storage, Render/Netlify deployments, and CI automation.',
           },
           {
-            tool: 'React, TypeScript & Vite',
-            evidence: 'Ant Design AI classification workspace, CME Lab full-stack app, and this static Astro + Tailwind portfolio',
-          },
-        ],
-      },
-      {
-        domain: 'DevOps & Tooling',
-        items: [
-          {
-            tool: 'Linux (Ubuntu), Docker & Git',
-            evidence: 'Containerized PyTorch/DRF deployments, dual-OS workflows, and automated GitHub Actions CI/CD sync',
-          },
-          {
-            tool: 'Python Automation & Bots',
-            evidence: 'Data pipelines, Pillow image processing, and Telegram bots (aiogram)',
+            tool: 'Python Tooling',
+            evidence: 'Image processing pipelines (Pillow), Telegram bots (aiogram), and headless browser automation.',
           },
         ],
       },
     ],
-    aboutParagraphs: [
-      'I prefer measuring things over assuming them. Whether I am checking why a GPU frame-render spikes on Linux versus Windows, testing how many channels a ResNet can lose before accuracy drops, or comparing fixed-tick polling against event-driven Idle sleep on an ATmega32, the numbers usually point straight to the real bottleneck.',
-      'My work sits across three layers that rarely stay separate for long: digital hardware and embedded firmware (VHDL, AVR, HSPICE), empirical machine learning (PyTorch vision and sequence models), and full-stack engineering software (C++, Django REST, React, MapLibre). Moving between register-level timing and web APIs makes debugging much faster because you stop treating the layer below as a black box.',
-      'Outside coursework at Amirkabir University of Technology and engineering work at Faraz Communications, I keep my public repositories reproducible—with single-flag evaluation scripts, testbenches, and documented failure modes.',
-    ],
+    aboutParagraph:
+      'I study Electrical Engineering (Electronics) at Amirkabir University of Technology while working as a Software Specialist at Faraz Communications. Most of my time goes into building end-to-end web products with Django and React, training and deploying PyTorch models, and profiling cross-platform graphics and compute workloads—backed by a solid foundation in digital hardware (VHDL, AVR) that keeps software abstractions grounded.',
     contact: {
-      emailLabel: 'Direct Email',
-      githubLabel: 'GitHub Profile',
+      emailLabel: 'Email',
+      telegramLabel: 'Telegram',
+      telegramCta: 'Message on Telegram',
+      githubLabel: 'GitHub',
       locationValue: 'Tehran / Karaj, Iran',
       locationLabel: 'Location',
-      availability: 'Available for engineering collaboration & research',
+      availability: 'Open to software engineering, full-stack, and applied AI collaborations.',
     },
     commandPalette: {
-      placeholder: 'Type a command or search projects...',
-      empty: 'No matching commands.',
-      hint: 'Use ↑↓ to navigate, Enter to run, Esc to close',
+      placeholder: 'Search sections, projects, or actions...',
+      empty: 'No matching results.',
+      hint: '↑↓ to move · Enter to open · Esc to close',
       shortcutsTitle: 'Keyboard Shortcuts',
       groups: {
-        navigation: 'Navigate',
-        projects: 'Case Studies',
+        navigation: 'Sections',
+        projects: 'Projects',
         actions: 'Actions',
       },
     },
     footer: {
-      builtWith: 'Static Astro SSG · Auto-synced via GitHub Actions',
-      shortcutsHint: 'Press ? for shortcuts · Ctrl+K for command palette',
+      builtWith: 'Built with Astro & Tailwind CSS · Daily GitHub Actions sync',
+      shortcutsHint: '? for shortcuts · Ctrl+K to search',
     },
   },
   fa: {
     seo: {
-      title: 'پارسا بیشه | مهندسی برق امیرکبیر، هوش مصنوعی و مهندسی نرم‌افزار',
+      title: 'پارسا بیشه — توسعه‌دهنده نرم‌افزار و هوش مصنوعی | امیرکبیر',
       description:
-        'وب‌سایت شخصی پارسا بیشه؛ دانشجوی مهندسی برق دانشگاه صنعتی امیرکبیر و کارشناس نرم‌افزار در فراز ارتباطات. پروژه‌های PyTorch، VHDL، سیستم‌های امبدد و توسعه تمام‌استک.',
+        'پارسا بیشه؛ توسعه‌دهنده نرم‌افزار و دانشجوی مهندسی برق دانشگاه صنعتی امیرکبیر. توسعه وب تمام‌استک (Django و React)، سیستم‌های هوش مصنوعی PyTorch و طراحی VHDL.',
       ogLocale: 'fa_IR',
-      jobTitle: 'کارشناس نرم‌افزار و دانشجوی مهندسی برق',
+      ogImageAlt: 'پارسا بیشه — توسعه‌دهنده نرم‌افزار، هوش مصنوعی و مهندسی برق دانشگاه صنعتی امیرکبیر',
+      jobTitle: 'توسعه‌دهنده نرم‌افزار و دانشجوی مهندسی برق',
     },
     nav: {
       brand: 'پارسا بیشه',
       brandSub: 'parsa84-pb',
-      projects: 'مطالعات موردی',
-      experience: 'تجربه و تحصیلات',
-      repos: 'مخازن گیت‌هاب',
+      liveWork: 'محصولات زنده',
+      projects: 'پروژه‌ها',
+      experience: 'سوابق',
+      repos: 'گیت‌هاب',
       skills: 'مهارت‌ها',
       about: 'درباره من',
       contact: 'تماس',
       langSwitchLabel: 'EN',
       themeToggleLabel: 'تغییر تم روشن/تیره',
-      commandPaletteLabel: 'پالت دستورات',
+      commandPaletteLabel: 'جست‌وجوی سریع',
     },
     hero: {
-      kicker: 'سیگنال · بینایی ماشین · سیستم‌ها',
-      headline: 'مهندسی مبتنی بر اندازه‌گیری؛ از VHDL و C سطح پایین تا PyTorch و نرم‌افزارهای تمام‌استک.',
+      kicker: 'آماده همکاری در پروژه‌های نرم‌افزاری و هوش مصنوعی',
+      name: 'پارسا بیشه',
+      headline: 'مهندس نرم‌افزار و دانشجوی مهندسی برق دانشگاه صنعتی امیرکبیر.',
       intro:
-        'پارسا بیشه هستم؛ دانشجوی کارشناسی مهندسی برق (الکترونیک) در دانشگاه صنعتی امیرکبیر و کارشناس نرم‌افزار در فراز ارتباطات. تمرکز من روی طراحی، بنچمارک و پیاده‌سازی مدل‌های یادگیری عمیق، ابزارهای بصری‌سازی چندپلتفرمی و سیستم‌های سخت‌افزاری است.',
+        'اپلیکیشن‌های وب Full-Stack را با Django و React می‌سازم و دیپلوی می‌کنم، مدل‌های یادگیری عمیق را در PyTorch پیاده‌سازی می‌کنم و در پروژه‌های سطح پایین با C++، VHDL و میکروکنترلر AVR کار می‌کنم.',
       pills: [
-        'مهندسی برق امیرکبیر',
+        'مهندسی برق امیرکبیر · معدل ۱۷٫۹ از ۲۰',
         'کارشناس نرم‌افزار در فراز ارتباطات',
-        'تهران / کرج',
+        'Full-Stack · PyTorch · سیستم‌ها',
       ],
-      ctaProjects: 'مشاهده مطالعات موردی',
-      ctaResume: 'دریافت رزومه (PDF)',
-      ctaGithub: 'گیت‌هاب parsa84-pb@',
-      ctaContact: 'تماس',
+      ctaLiveWork: 'پروژه‌های زنده',
+      ctaGithub: 'گیت‌هاب',
+      ctaTelegram: 'تلگرام',
+      ctaResume: 'رزومه PDF',
       portraitAlt: 'پارسا بیشه در میدان نقش جهان اصفهان',
-      statsLabels: {
-        repos: 'مخزن عمومی',
-        stars: 'ستاره گیت‌هاب',
-        since: 'عضویت در گیت‌هاب',
-        languages: 'زبان‌های اصلی',
-      },
     },
     sections: {
-      caseStudiesTitle: 'مطالعات موردی برگزیده',
+      liveWorkTitle: 'اپلیکیشن‌ها و محصولات وب زنده',
+      liveWorkSub:
+        'پروژه‌های واقعی و مستقرشده روی سرویس‌های ابری با Django، React، PyTorch، Hugging Face Spaces، Neon، Render و Netlify که به‌صورت آنلاین در دسترس هستند.',
+      liveDemoBtn: 'مشاهده آنلاین',
+      sourceCodeBtn: 'سورس کد',
+      caseStudyLink: 'بررسی فنی',
+      caseStudiesTitle: 'پروژه‌های منتخب مهندسی و هوش مصنوعی',
       caseStudiesSub:
-        'پروژه‌های منتخب همراه با بنچمارک‌های قابل بازتولید، تحلیل معماری و نتایج تجربی.',
-      viewCaseStudy: 'بررسی مطالعه موردی',
+        'گزارش‌های فنی شامل بنچمارک‌ها، جزئیات معماری و طراحی سخت‌افزار.',
+      viewCaseStudy: 'مشاهده جزئیات پروژه',
       viewRepo: 'کد در گیت‌هاب',
-      experienceTitle: 'سوابق کاری و پژوهشی',
-      experienceSub: 'تجربه صنعتی، پژوهش دانشگاهی و مسیر تحصیلی در پلی‌تکنیک تهران.',
+      experienceTitle: 'تجربه کاری، پژوهش و تحصیلات',
+      experienceSub:
+        'فعالیت صنعتی در فراز ارتباطات، پژوهش دانشگاهی و مسیر تحصیلی در پلی‌تکنیک تهران.',
       educationTitle: 'تحصیلات',
-      reposTitle: 'فهرست مخازن گیت‌هاب',
+      languagesTitle: 'توزیع زبان‌ها در گیت‌هاب',
+      reposTitle: 'مخازن منتخب گیت‌هاب',
       reposSub:
-        'در زمان بیلد از API گیت‌هاب همگام‌سازی و روزانه با GitHub Actions به‌روزرسانی می‌شود. امکان جست‌وجو، فیلتر و همگام‌سازی زنده وجود دارد.',
-      reposSearchPlaceholder: 'جست‌وجو در نام مخزن، زبان یا موضوع...',
+        'فهرست مخازن فعال با همگام‌سازی روزانه از طریق GitHub Actions. امکان فیلتر بر اساس زبان و به‌روزرسانی زنده وجود دارد.',
+      reposSearchPlaceholder: 'جست‌وجو در نام مخزن یا زبان...',
       reposAllLanguages: 'همه',
       reposSortLabel: 'مرتب‌سازی',
-      reposSortUpdated: 'آخرین به‌روزرسانی',
+      reposSortUpdated: 'به‌روزترین',
       reposSortStars: 'بیشترین ستاره',
       reposSortAlpha: 'الفبایی',
       reposSyncBtn: 'همگام‌سازی زنده',
       reposSyncing: 'در حال دریافت...',
-      reposSyncedPrefix: 'آخرین همگام‌سازی:',
+      reposSyncedPrefix: 'به‌روزرسانی:',
       reposEmpty: 'مخزنی با این فیلتر پیدا نشد.',
-      skillsTitle: 'ماتریس مهارت‌های عملی',
-      skillsSub:
-        'به‌جای نوارهای درصد نمایشی، هر مهارت مستقیماً به پروژه‌ها و تجربه واقعی متصل شده است.',
-      skillsColTool: 'فناوری / حوزه',
-      skillsColEvidence: 'کاربرد مستند',
-      aboutTitle: 'رویکرد مهندسی',
-      aboutSub: 'چگونه از سطح سخت‌افزار تا نرم‌افزار مسئله‌ها را می‌سنجم و حل می‌کنم.',
-      contactTitle: 'ارتباط با من',
-      contactSub: 'برای همکاری‌های مهندسی، گفت‌وگوی پژوهشی و پروژه‌های فنی در دسترس هستم.',
+      skillsTitle: 'استک فنی و ابزارها',
+      skillsSub: 'ابزارها و فناوری‌هایی که در محصولات مستقرشده، پژوهش و پروژه‌های آزمایشگاهی استفاده کرده‌ام.',
+      aboutTitle: 'درباره من',
+      aboutSub: 'مسیر و تمرکز فنی.',
+      contactTitle: 'راه‌های ارتباطی',
+      contactSub: 'برای همکاری در پروژه‌های نرم‌افزاری، توسعه محصول یا کار پژوهشی می‌توانید از طریق ایمیل، تلگرام یا گیت‌هاب پیام بدهید.',
       copyEmail: 'کپی ایمیل',
       copiedToast: 'ایمیل در حافظه کپی شد',
+    },
+    curatedRepoDescriptions: {
+      'parsa84-pb.github.io':
+        'پورتفولیوی دوزبانه (فارسی/انگلیسی) با Astro، TypeScript، Tailwind CSS و همگام‌سازی خودکار گیت‌هاب.',
+      'classification-front':
+        'رابط کاربری React + Vite + Ant Design برای اپلیکیشن طبقه‌بندی تصویر و ویدیوی VisionEnsemble AI.',
+      'Fashion-MNIST-MLP_ResNet-Evolution':
+        'بنچمارک PyTorch برای مقایسه MLP و Pre-Act ResNet + SE به همراه بررسی همبستگی و هرس کانال‌ها روی Fashion-MNIST.',
+      'avr-parallel-led-controller':
+        'کنترلر موازی LED برای میکروکنترلر ATmega32 با زمان‌بندی ثابت و رویدادمحور در حالت کم‌مصرف Idle.',
     },
     experience: [
       {
@@ -434,11 +458,11 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
         location: 'تهران',
         badge: 'صنعت',
         points: [
-          'تست نرم‌افزار و ارزیابی پایداری در محیط‌های چندپلتفرمی ویندوز و لینوکس.',
-          'بنچمارک تاخیر (Latency) و کارایی GPU برای شناسایی گلوگاه‌های پردازشی و گرافیکی.',
-          'ارزیابی تحلیل استاتیک کد و اعتبارسنجی فنی سامانه‌های نقشه آفلاین (MapLibre) و نرم‌افزارهای نمایش بلادرنگ طیف و اسپکتروگرام.',
+          'تست نرم‌افزار و ارزیابی پایداری روی ویندوز و لینوکس.',
+          'اجرای Benchmark روی GPU و تاخیر (Latency) برای پیداکردن گلوگاه‌های پردازشی و رندرینگ.',
+          'ارزیابی تحلیل استاتیک کد و تست فنی سامانه‌های نقشه آفلاین (MapLibre) و ابزارهای نمایش بلادرنگ طیف و اسپکتروگرام.',
         ],
-        tags: ['ویندوز و لینوکس', 'بنچمارک GPU و تاخیر', 'MapLibre', 'نمایش طیف و اسپکتروگرام', 'تحلیل استاتیک'],
+        tags: ['ویندوز و لینوکس', 'Benchmark و GPU', 'MapLibre', 'طیف و اسپکتروگرام', 'تحلیل استاتیک'],
       },
       {
         role: 'پژوهشگر دوره کارشناسی',
@@ -448,8 +472,8 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
         location: 'تهران',
         badge: 'پژوهش',
         points: [
-          'پژوهش در حوزه ترکیب داده‌های چندوجهی (Multimodal Fusion)، تخمین عمق (Depth Estimation) و یادگیری فدرال (Federated Learning).',
-          'تمرکز بر طراحی آزمایش‌های حذف (Ablation)، اسکریپت‌های قابل بازتولید و سنجش پایداری خارج از توزیع.',
+          'پژوهش در زمینه ترکیب داده‌های چندوجهی (Multimodal Fusion)، تخمین عمق (Depth Estimation) و یادگیری فدرال.',
+          'پیاده‌سازی پایپ‌لاین‌های قابل بازتولید در PyTorch، مطالعات Ablation و بررسی پایداری مدل روی داده‌های OOD.',
         ],
         tags: ['Multimodal Fusion', 'Depth Estimation', 'Federated Learning', 'PyTorch'],
       },
@@ -459,11 +483,11 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
         degree: 'کارشناسی مهندسی برق — الکترونیک',
         institution: 'دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران)',
         period: 'مهر ۱۴۰۲ تا اکنون',
-        gpa: 'معدل: ۱۷٫۸۵ از ۲۰',
+        gpa: 'معدل: ۱۷٫۹ از ۲۰',
         highlights: [
           'مدارهای منطقی: ۲۰ · معماری کامپیوتر: ۲۰ · الکترونیک ۲: ۲۰',
           'برنامه‌نویسی مقدماتی: ۱۹٫۵۳ · الکترونیک ۱: ۱۸٫۵',
-          'تجربه عملی در طراحی دیجیتال با VHDL، میکروکنترلر AVR با C و اسمبلی، شبیه‌سازی ۹۰ نانومتر در HSPICE و طراحی PCB در Altium.',
+          'آزمایشگاه و پروژه‌های عملی در طراحی دیجیتال VHDL، میکروکنترلر AVR با C و اسمبلی، شبیه‌سازی CMOS ۹۰nm در HSPICE و طراحی PCB با Altium.',
         ],
       },
       {
@@ -471,35 +495,46 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
         institution: 'دبیرستان استعدادهای درخشان شهید سلطانی ۳، کرج',
         period: '۱۳۹۹ تا ۱۴۰۲',
         gpa: 'معدل: ۱۹٫۵۱ از ۲۰',
-        highlights: [
-          'سازمان ملی پرورش استعدادهای درخشان (سمپاد).',
-        ],
+        highlights: ['سازمان ملی پرورش استعدادهای درخشان (سمپاد).'],
       },
     ],
     skills: [
       {
-        domain: 'هوش مصنوعی و یادگیری عمیق',
+        domain: 'توسعه وب Full-Stack',
         items: [
           {
-            tool: 'PyTorch / Torchvision',
-            evidence: 'مدل Pre-Act ResNet + SE با دقت ۹۵٫۲۰٪ در Fashion-MNIST، Ensemble بینایی و مقایسه LSTM/GRU',
+            tool: 'Django و Django REST Framework',
+            evidence: 'طراحی APIهای عملیاتی، احراز هویت و اتصال به Neon Postgres و Object Storage در پروژه‌های سلامت‌یار، EMC و VisionEnsemble.',
           },
           {
-            tool: 'بینایی ماشین و مطالعات تجربی',
-            evidence: 'تشخیص چهره بلادرنگ با YOLOv8، هرس کانال با ماتریس همبستگی پیرسون و تست استرس OOD',
+            tool: 'React، Next.js، TypeScript و Astro',
+            evidence: 'ساخت فرانت‌اندهای تعاملی با Vite و Ant Design و وب‌سایت‌های استاتیک دوزبانه با Astro و Tailwind.',
           },
         ],
       },
       {
-        domain: 'سیستم‌ها و بنچمارک',
+        domain: 'هوش مصنوعی و یادگیری عمیق',
+        items: [
+          {
+            tool: 'PyTorch و Torchvision',
+            evidence: 'پیاده‌سازی Ensemble بینایی (ResNet50/EffNet-B0/MobileNet-V3)، مدل Pre-Act ResNet + SE و شبکه‌های LSTM/GRU.',
+          },
+          {
+            tool: 'بینایی ماشین و ارزیابی مدل',
+            evidence: 'تشخیص چهره بلادرنگ با YOLOv8، تحلیل همبستگی و هرس کانال‌ها، تست OOD و استقرار روی Hugging Face Spaces.',
+          },
+        ],
+      },
+      {
+        domain: 'سیستم‌ها و کارایی',
         items: [
           {
             tool: 'C / C++ و CMake',
-            evidence: 'برنامه‌نویسی سیستمی، پروفایلینگ کارایی و بیلد چندپلتفرمی در لینوکس و ویندوز',
+            evidence: 'برنامه‌نویسی سیستمی، بیلد چندپلتفرمی و پروفایلینگ اجرا در لینوکس و ویندوز.',
           },
           {
-            tool: 'پروفایلینگ و بصری‌سازی',
-            evidence: 'بنچمارک GPU و تاخیر، اعتبارسنجی نقشه آفلاین MapLibre و نمایش بلادرنگ طیف در فراز ارتباطات',
+            tool: 'Benchmark و بصری‌سازی',
+            evidence: 'تحلیل عملکرد GPU و تاخیر، کار با نقشه‌های آفلاین MapLibre و نمایشگرهای بلادرنگ طیف در فراز ارتباطات.',
           },
         ],
       },
@@ -508,67 +543,53 @@ export const SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
         items: [
           {
             tool: 'VHDL (Xilinx ISE / ISim)',
-            evidence: 'واحد ممیز شناور IEEE-754 سنتزپذیر (جمع، ضرب، تقسیم) و پروژه کد همینگ',
+            evidence: 'طراحی واحد ممیز شناور ۳۲ بیتی IEEE-754 (جمع، ضرب، تقسیم) و مدار تشخیص/اصلاح خطای همینگ.',
           },
           {
-            tool: 'AVR (ATmega32) و مدار',
-            evidence: 'کنترلر موازی LED با زمان‌بندی پویا و حالت خواب کم‌مصرف در C/اسمبلی؛ اپ‌امپ ۹۰nm در HSPICE و Altium',
+            tool: 'AVR (ATmega32)، HSPICE و Altium',
+            evidence: 'برنامه‌نویسی C/اسمبلی با مدیریت حالت خواب کم‌مصرف، شبیه‌سازی اپ‌امپ ۹۰nm و طراحی برد مدار چاپی.',
           },
         ],
       },
       {
-        domain: 'توسعه وب تمام‌استک',
+        domain: 'زیرساخت و ابزارهای توسعه',
         items: [
           {
-            tool: 'Django، DRF و Channels',
-            evidence: 'ساخت API و کش فریم ویدیو برای multimodal-ai-classifier، پروژه WebSocket و فروشگاه جنگو',
+            tool: 'Linux، Docker، Neon و GitHub Actions',
+            evidence: 'کانتینرسازی سرویس‌های مدل، دیتابیس و فضای ذخیره‌سازی ابری Neon، استقرار روی Render/Netlify و اتوماسیون CI.',
           },
           {
-            tool: 'React، TypeScript و Vite',
-            evidence: 'رابط کاربری Ant Design برای طبقه‌بند چندوجهی، پروژه CME Lab و همین وب‌سایت استاتیک با Astro',
-          },
-        ],
-      },
-      {
-        domain: 'دوآپس و ابزارهای توسعه',
-        items: [
-          {
-            tool: 'Linux (Ubuntu)، Docker و Git',
-            evidence: 'کانتینرسازی سرویس‌های PyTorch/DRF، محیط کاری دوگانه و همگام‌سازی خودکار با GitHub Actions',
-          },
-          {
-            tool: 'اتوماسیون پایتون و ربات',
-            evidence: 'خطوط پردازش داده، پردازش تصویر با Pillow و توسعه ربات تلگرام (aiogram)',
+            tool: 'ابزارهای پایتون',
+            evidence: 'پردازش تصویر با Pillow، ساخت ربات تلگرام (aiogram) و اتوماسیون مرورگر.',
           },
         ],
       },
     ],
-    aboutParagraphs: [
-      'در مهندسی، به عدد و آزمایش بیشتر از حدس و کلی‌گویی اعتماد دارم. چه وقتی دنبال دلیل افت فریم و تاخیر GPU بین لینوکس و ویندوز هستم، چه وقتی بررسی می‌کنم یک شبکه ResNet تا چند درصد هرس بدون افت دقت دوام می‌آورد، و چه در مقایسه زمان‌بندی ثابت با حالت خواب رویدادمحور روی ATmega32، اندازه‌گیری دقیق سریع‌ترین راه رسیدن به گلوگاه واقعی است.',
-      'کار من معمولاً بین سه لایه در رفت‌وآمد است: سخت‌افزار دیجیتال و فریمور امبدد (VHDL، AVR، HSPICE)، یادگیری ماشین تجربی (PyTorch در بینایی و متن) و مهندسی نرم‌افزار و وب (C++، Django REST، React و MapLibre). شناخت لایه پایینی باعث می‌شود در دیباگ لایه‌های بالایی چشم‌بسته عمل نکنم.',
-      'در کنار تحصیل در دانشگاه صنعتی امیرکبیر و فعالیت در فراز ارتباطات، تلاش می‌کنم مخازن عمومی‌ام قابل بازتولید باشند؛ از اسکریپت‌های ارزیابی تک‌فلگی گرفته تا تست‌بنچ‌های VHDL و مستندسازی دقیق خطاها.',
-    ],
+    aboutParagraph:
+      'دانشجوی مهندسی برق (الکترونیک) در دانشگاه صنعتی امیرکبیر هستم و به‌صورت هم‌زمان به‌عنوان کارشناس نرم‌افزار در فراز ارتباطات فعالیت می‌کنم. بخش اصلی کار من بین ساخت محصولات وب تمام‌استک با Django و React، پیاده‌سازی و استقرار مدل‌های PyTorch و تحلیل کارایی نرم‌افزارهای گرافیکی در ویندوز و لینوکس می‌گذرد و پیش‌زمینه سخت‌افزاری‌ام در VHDL و امبدد کمک می‌کند درک دقیقی از لایه‌های پایین‌تر سیستم داشته باشم.',
     contact: {
-      emailLabel: 'ایمیل مستقیم',
-      githubLabel: 'پروفایل گیت‌هاب',
-      locationValue: 'تهران / کرج، ایران',
+      emailLabel: 'ایمیل',
+      telegramLabel: 'تلگرام',
+      telegramCta: 'پیام در تلگرام',
+      githubLabel: 'گیت‌هاب',
+      locationValue: 'تهران / کرج',
       locationLabel: 'موقعیت',
-      availability: 'آماده همکاری در پروژه‌های فنی و پژوهشی',
+      availability: 'آماده همکاری در پروژه‌های نرم‌افزاری، Full-Stack و هوش مصنوعی کاربردی.',
     },
     commandPalette: {
-      placeholder: 'دستور یا نام پروژه را بنویسید...',
-      empty: 'موردی پیدا نشد.',
-      hint: 'حرکت با ↑↓ · انتخاب با Enter · بستن با Esc',
+      placeholder: 'جست‌وجوی بخش‌ها، پروژه‌ها یا دستورات...',
+      empty: 'نتیجه‌ای پیدا نشد.',
+      hint: '↑↓ برای حرکت · Enter برای انتخاب · Esc برای بستن',
       shortcutsTitle: 'کلیدهای میان‌بر',
       groups: {
-        navigation: 'ناوبری',
-        projects: 'مطالعات موردی',
+        navigation: 'بخش‌ها',
+        projects: 'پروژه‌ها',
         actions: 'عملیات',
       },
     },
     footer: {
-      builtWith: 'ساخته‌شده با Astro Static SSG · همگام‌سازی خودکار با GitHub Actions',
-      shortcutsHint: 'کلید ? برای میان‌برها · Ctrl+K برای پالت دستورات',
+      builtWith: 'ساخته‌شده با Astro و Tailwind CSS · همگام‌سازی روزانه با GitHub Actions',
+      shortcutsHint: 'کلید ? برای میان‌برها · Ctrl+K برای جست‌وجو',
     },
   },
 };

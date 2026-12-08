@@ -1,14 +1,20 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PortfolioHome from '../../components/PortfolioHome.astro';
+import { SITE_CONFIG, withBase } from '../../data/site-config';
+
+const targetPath = withBase('/');
+const canonicalUrl = new URL(targetPath, SITE_CONFIG.siteUrl).toString();
 ---
 
-<BaseLayout
-  locale="en"
-  canonicalPath="/"
-  alternateEnPath="/"
-  alternateFaPath="/fa/"
-  isHome={true}
->
-  <PortfolioHome locale="en" />
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting — Parsa Bishe</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta http-equiv="refresh" content={`0;url=${targetPath}`} />
+  </head>
+  <body>
+    <p>Redirecting to <a href={targetPath}>{canonicalUrl}</a>...</p>
+  </body>
+</html>

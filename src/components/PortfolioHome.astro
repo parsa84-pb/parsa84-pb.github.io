@@ -3,6 +3,7 @@ import snapshot from '../data/github-snapshot.json';
 import { SITE_CONFIG, withBase } from '../data/site-config';
 import { SITE_CONTENT, type Locale } from '../data/content';
 import { CASE_STUDIES } from '../data/projects';
+import { LIVE_APPS } from '../data/live-apps';
 
 interface Props {
   locale: Locale;
@@ -30,24 +31,48 @@ const fmtDate = (iso: string) => {
   }
 };
 
-const uniqueLanguages = Array.from(
-  new Set(snapshot.repos.map((r) => r.language).filter(Boolean))
-);
+const EXCLUDED_LEGACY_REPOS = new Set([
+  'dango_Ecommerce',
+  'A.I_project',
+  'Django_Channels_Project',
+  'react.js',
+]);
 
-const topLanguages = snapshot.languages.slice(0, 4);
+const cleanDescription = (raw: string) => raw.replace(/^"+|"+$/g, '').trim();
+
+const curatedRepos = snapshot.repos
+  .filter((r) => !r.fork && !EXCLUDED_LEGACY_REPOS.has(r.name))
+  .map((r) => {
+    const resolvedDescription =
+      copy.curatedRepoDescriptions[r.name] || cleanDescription(r.description || '');
+    return {
+      ...r,
+      resolvedDescription,
+    };
+  })
+  .filter((r) => Boolean(r.resolvedDescription));
+
+const uniqueLanguages = Array.from(
+  new Set(curatedRepos.map((r) => r.language).filter(Boolean))
+);
 ---
 
 <!-- HERO SECTION -->
-<section class="grid grid-cols-1 items-center gap-8 pb-14 lg:grid-cols-12 lg:gap-10">
+<section class="grid grid-cols-1 items-center gap-10 pb-16 pt-2 lg:grid-cols-12 lg:gap-12">
   <div class="space-y-6 lg:col-span-7">
-    <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-mono font-medium accent-pill">
-      <span class="h-2 w-2 rounded-full bg-[var(--accent-cyan)] animate-pulse"></span>
+    <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
+      <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
       <span>{copy.hero.kicker}</span>
     </div>
 
-    <h1 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.2]">
-      {copy.hero.headline}
-    </h1>
+    <div class="space-y-3">
+      <h1 class="text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+        {copy.hero.name}
+      </h1>
+      <p class="text-lg font-semibold tracking-tight text-[var(--accent-cyan)] sm:text-xl">
+        {copy.hero.headline}
+      </p>
+    </div>
 
     <p class="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
       {copy.hero.intro}
@@ -55,21 +80,45 @@ const topLanguages = snapshot.languages.slice(0, 4);
 
     <div class="flex flex-wrap gap-2">
       {copy.hero.pills.map((pill) => (
-        <span class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
+        <span class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
           {pill}
         </span>
       ))}
     </div>
 
-    <div class="flex flex-wrap items-center gap-3 pt-1">
+    <div class="flex flex-wrap items-center gap-2.5 pt-2">
       <a
-        href="#projects"
-        class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+        href="#live-work"
+        class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
       >
-        <span>{copy.hero.ctaProjects}</span>
-        <svg class={`h-4 w-4 ${isFa ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14M13 5l7 7-7 7" />
+        <span>{copy.hero.ctaLiveWork}</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
+      </a>
+
+      <a
+        href={SITE_CONFIG.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] transition-colors"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+        </svg>
+        <span>{copy.hero.ctaGithub}</span>
+      </a>
+
+      <a
+        href={SITE_CONFIG.telegramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] transition-colors"
+      >
+        <svg class="h-4 w-4 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.94 4.35a1.5 1.5 0 0 0-1.57-.24L3.1 11.1a1.25 1.25 0 0 0 .06 2.33l4.15 1.38 1.59 4.94a1 1 0 0 0 1.69.37l2.33-2.37 4.49 3.31a1.5 1.5 0 0 0 2.35-.89l2.63-14.43a1.5 1.5 0 0 0-.45-1.39Zm-4.08 3.24-7.79 7.03-.58 2.86-1.08-3.36 9.45-6.53Z" />
+        </svg>
+        <span>{copy.hero.ctaTelegram}</span>
       </a>
 
       {SITE_CONFIG.showResumeDownload && (
@@ -77,7 +126,7 @@ const topLanguages = snapshot.languages.slice(0, 4);
           href={SITE_CONFIG.resumePath}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent-cyan)] transition-colors"
+          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
         >
           <svg class="h-4 w-4 text-[var(--accent-amber)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -87,61 +136,25 @@ const topLanguages = snapshot.languages.slice(0, 4);
           <span>{copy.hero.ctaResume}</span>
         </a>
       )}
-
-      <a
-        href={SITE_CONFIG.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
-      >
-        <span>{copy.hero.ctaGithub}</span>
-      </a>
-
-      <a
-        href="#contact"
-        class="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] transition-colors"
-      >
-        <span>{copy.hero.ctaContact}</span>
-      </a>
-    </div>
-
-    <!-- Live-Synced GitHub Quick Stats -->
-    <div class="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
-      <div class="surface-card rounded-xl p-3">
-        <div class="font-mono text-xl font-bold text-[var(--text-primary)]">{fmtNum(snapshot.stats.publicRepos)}</div>
-        <div class="text-[11px] text-[var(--text-muted)]">{copy.hero.statsLabels.repos}</div>
-      </div>
-      <div class="surface-card rounded-xl p-3">
-        <div class="font-mono text-xl font-bold text-[var(--accent-amber)]">{fmtNum(snapshot.stats.totalStars)}</div>
-        <div class="text-[11px] text-[var(--text-muted)]">{copy.hero.statsLabels.stars}</div>
-      </div>
-      <div class="surface-card rounded-xl p-3">
-        <div class="font-mono text-xl font-bold text-[var(--accent-cyan)]">{fmtNum(snapshot.stats.memberSince)}</div>
-        <div class="text-[11px] text-[var(--text-muted)]">{copy.hero.statsLabels.since}</div>
-      </div>
-      <div class="surface-card rounded-xl p-3">
-        <div class="truncate font-mono text-sm font-semibold text-[var(--text-primary)] ltr-isolate">
-          {topLanguages.slice(0, 2).map((l) => l.name).join(' · ')}
-        </div>
-        <div class="mt-1 text-[11px] text-[var(--text-muted)]">{copy.hero.statsLabels.languages}</div>
-      </div>
     </div>
   </div>
 
-  <!-- Portrait Card -->
+  <!-- Portrait Frame -->
   <div class="lg:col-span-5 flex justify-center lg:justify-end">
-    <div class="relative w-full max-w-[340px]">
-      <div class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-transparent to-amber-500/20 blur-xl"></div>
-      <figure class="surface-card relative overflow-hidden rounded-2xl p-2 shadow-xl">
+    <div class="relative w-full max-w-[330px]">
+      <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-cyan-500/15 via-transparent to-amber-500/15 blur-2xl"></div>
+      <figure class="surface-card relative overflow-hidden rounded-2xl p-2">
         <img
           src={SITE_CONFIG.portraitPath}
           alt={copy.hero.portraitAlt}
           width="960"
           height="1200"
+          loading="eager"
           fetchpriority="high"
+          decoding="async"
           class="aspect-[4/5] w-full rounded-xl object-cover"
         />
-        <figcaption class="mt-2 flex items-center justify-between px-2 pb-1 text-[11px] font-mono text-[var(--text-muted)]">
+        <figcaption class="mt-2.5 flex items-center justify-between px-2 pb-1 text-[11px] font-mono text-[var(--text-muted)]">
           <span>{isFa ? 'پارسا بیشه' : 'Parsa Bishe'}</span>
           <span class="ltr-isolate">AUT EE · @parsa84-pb</span>
         </figcaption>
@@ -150,17 +163,147 @@ const topLanguages = snapshot.languages.slice(0, 4);
   </div>
 </section>
 
-<!-- FEATURED CASE STUDIES -->
-<section id="projects" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-12">
-  <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-    <div>
-      <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-        {copy.sections.caseStudiesTitle}
-      </h2>
-      <p class="mt-1 text-sm text-[var(--text-secondary)]">
-        {copy.sections.caseStudiesSub}
-      </p>
-    </div>
+<!-- LIVE WEB APPLICATIONS -->
+<section id="live-work" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-14">
+  <div class="mb-8 max-w-2xl">
+    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.75rem]">
+      {copy.sections.liveWorkTitle}
+    </h2>
+    <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+      {copy.sections.liveWorkSub}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    {LIVE_APPS.map((app) => {
+      const data = app[locale];
+      return (
+        <article class="group surface-card flex flex-col overflow-hidden rounded-2xl">
+          <!-- Browser Mockup Chrome -->
+          <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/85 px-3.5 py-2.5">
+            <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-400/75"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400/75"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/75"></span>
+            </div>
+            <div class="min-w-0 flex-1 text-center">
+              <span class="inline-block max-w-full truncate rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)] ltr-isolate">
+                {app.domainLabel}
+              </span>
+            </div>
+            <span class="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              <span>Live</span>
+            </span>
+          </div>
+
+          <!-- Preview Image -->
+          <a
+            href={app.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block aspect-[16/10] overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+          >
+            <img
+              src={app.screenshotPath}
+              alt={data.alt}
+              width="1600"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+            />
+          </a>
+
+          <!-- Card Body -->
+          <div class="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-md px-2.5 py-0.5 text-[11px] font-medium accent-pill">
+                  {data.badge}
+                </span>
+                <span class="text-xs font-medium text-[var(--text-muted)]">
+                  {data.subtitle}
+                </span>
+              </div>
+
+              <h3 class="text-lg font-bold tracking-tight text-[var(--text-primary)]">
+                <a
+                  href={app.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-[var(--accent-cyan)] transition-colors"
+                >
+                  {data.title}
+                </a>
+              </h3>
+
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {data.description}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {app.stack.map((tech) => (
+                  <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)] ltr-isolate">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold">
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href={app.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-cyan)] px-3 py-1.5 text-slate-950 hover:opacity-90 transition-opacity"
+                >
+                  <span>{copy.sections.liveDemoBtn}</span>
+                  <span>↗</span>
+                </a>
+
+                {app.repoUrl && (
+                  <a
+                    href={app.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    <span>{copy.sections.sourceCodeBtn}</span>
+                    <span>↗</span>
+                  </a>
+                )}
+              </div>
+
+              {app.caseStudySlug && (
+                <a
+                  href={`${projectBase}${app.caseStudySlug}/`}
+                  class="inline-flex items-center gap-1 text-[var(--accent-cyan)] hover:underline"
+                >
+                  <span>{copy.sections.caseStudyLink}</span>
+                  <svg class={`h-3.5 w-3.5 ${isFa ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<!-- FEATURED ENGINEERING & AI PROJECTS -->
+<section id="projects" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-14">
+  <div class="mb-8 max-w-2xl">
+    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.75rem]">
+      {copy.sections.caseStudiesTitle}
+    </h2>
+    <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+      {copy.sections.caseStudiesSub}
+    </p>
   </div>
 
   <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -197,7 +340,7 @@ const topLanguages = snapshot.languages.slice(0, 4);
             </div>
           </div>
 
-          <div class="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold">
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold">
             <a
               href={`${projectBase}${cs.slug}/`}
               class="inline-flex items-center gap-1.5 text-[var(--accent-cyan)] hover:underline"
@@ -207,14 +350,26 @@ const topLanguages = snapshot.languages.slice(0, 4);
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
-            <a
-              href={cs.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              {copy.sections.viewRepo} ↗
-            </a>
+            <div class="flex items-center gap-3">
+              {cs.liveUrl && (
+                <a
+                  href={cs.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] transition-colors"
+                >
+                  {copy.sections.liveDemoBtn} ↗
+                </a>
+              )}
+              <a
+                href={cs.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                {copy.sections.viewRepo} ↗
+              </a>
+            </div>
           </div>
         </article>
       );
@@ -223,20 +378,24 @@ const topLanguages = snapshot.languages.slice(0, 4);
 </section>
 
 <!-- EXPERIENCE, RESEARCH & EDUCATION -->
-<section id="experience" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-12">
-  <div class="mb-8">
-    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+<section id="experience" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-14">
+  <div class="mb-8 max-w-2xl">
+    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.75rem]">
       {copy.sections.experienceTitle}
     </h2>
-    <p class="mt-1 text-sm text-[var(--text-secondary)]">
+    <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
       {copy.sections.experienceSub}
     </p>
   </div>
 
   <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-    <div class="space-y-5 lg:col-span-7">
+    <div class="relative space-y-5 lg:col-span-7 before:hidden sm:before:block sm:before:absolute sm:before:top-6 sm:before:bottom-6 sm:before:start-6 sm:before:w-px sm:before:bg-[var(--border-subtle)]">
       {copy.experience.map((exp, idx) => (
-        <div class="surface-card rounded-2xl p-6">
+        <div class="surface-card relative rounded-2xl p-6 sm:ms-12">
+          <span
+            aria-hidden="true"
+            class="hidden sm:flex absolute -start-[3.35rem] top-7 h-3 w-3 rounded-full border-2 border-[var(--accent-cyan)] bg-[var(--bg-page)]"
+          ></span>
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="flex items-center gap-3">
               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-mono text-xs font-bold text-[var(--accent-cyan)]">
@@ -246,7 +405,12 @@ const topLanguages = snapshot.languages.slice(0, 4);
                 <h3 class="text-base font-bold text-[var(--text-primary)]">{exp.role}</h3>
                 <div class="text-sm text-[var(--text-secondary)]">
                   {exp.orgUrl ? (
-                    <a href={exp.orgUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] underline decoration-[var(--border-strong)] underline-offset-4">
+                    <a
+                      href={exp.orgUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-[var(--accent-cyan)] underline decoration-[var(--border-strong)] underline-offset-4"
+                    >
                       {exp.organization}
                     </a>
                   ) : (
@@ -263,7 +427,7 @@ const topLanguages = snapshot.languages.slice(0, 4);
 
           <ul class="mt-4 space-y-2 text-sm text-[var(--text-secondary)]">
             {exp.points.map((pt) => (
-              <li class="flex items-start gap-2">
+              <li class="flex items-start gap-2.5">
                 <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-cyan)]"></span>
                 <span>{pt}</span>
               </li>
@@ -281,7 +445,7 @@ const topLanguages = snapshot.languages.slice(0, 4);
       ))}
     </div>
 
-    <!-- Education Column -->
+    <!-- Education & Language Breakdown -->
     <div class="space-y-5 lg:col-span-5">
       <div class="surface-card rounded-2xl p-6">
         <h3 class="mb-4 text-base font-bold text-[var(--text-primary)]">{copy.sections.educationTitle}</h3>
@@ -292,7 +456,7 @@ const topLanguages = snapshot.languages.slice(0, 4);
                 <span class="font-mono text-xs text-[var(--text-muted)]">{edu.period}</span>
                 <span class="rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold accent-pill">{edu.gpa}</span>
               </div>
-              <h4 class="mt-1 text-sm font-bold text-[var(--text-primary)]">{edu.degree}</h4>
+              <h4 class="mt-1.5 text-sm font-bold text-[var(--text-primary)]">{edu.degree}</h4>
               <div class="text-xs text-[var(--text-secondary)]">{edu.institution}</div>
               <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {edu.highlights.map((h) => (
@@ -304,10 +468,9 @@ const topLanguages = snapshot.languages.slice(0, 4);
         </div>
       </div>
 
-      <!-- Language Breakdown Card -->
       <div class="surface-card rounded-2xl p-6">
         <div class="mb-3 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-[var(--text-primary)]">{copy.hero.statsLabels.languages}</h3>
+          <h3 class="text-sm font-bold text-[var(--text-primary)]">{copy.sections.languagesTitle}</h3>
           <span class="font-mono text-[11px] text-[var(--text-muted)]">GitHub API</span>
         </div>
         <div class="space-y-2.5">
@@ -331,14 +494,48 @@ const topLanguages = snapshot.languages.slice(0, 4);
   </div>
 </section>
 
-<!-- AUTO-SYNCED GITHUB ENGINEERING INDEX -->
-<section id="repos" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-12">
+<!-- TECH STACK -->
+<section id="skills" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-14">
+  <div class="mb-8 max-w-2xl">
+    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.75rem]">
+      {copy.sections.skillsTitle}
+    </h2>
+    <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+      {copy.sections.skillsSub}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    {copy.skills.map((group, idx) => (
+      <div class={`surface-card overflow-hidden rounded-2xl ${idx === copy.skills.length - 1 && copy.skills.length % 2 === 1 ? 'md:col-span-2' : ''}`}>
+        <div class="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/65 px-5 py-3 text-xs font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
+          {group.domain}
+        </div>
+        <div class="divide-y divide-[var(--border-subtle)]">
+          {group.items.map((item) => (
+            <div class="space-y-1 px-5 py-4">
+              <div class="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                {item.tool}
+              </div>
+              <div class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {item.evidence}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- CURATED OPEN SOURCE / GITHUB INDEX -->
+<section id="repos" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-14">
   <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
     <div>
-      <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.75rem]">
         {copy.sections.reposTitle}
       </h2>
-      <p class="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">
+      <p class="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
         {copy.sections.reposSub}
       </p>
     </div>
@@ -405,11 +602,11 @@ const topLanguages = snapshot.languages.slice(0, 4);
   </div>
 
   <div id="repo-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-    {snapshot.repos.map((repo) => (
+    {curatedRepos.map((repo) => (
       <article
         class="repo-card surface-card flex flex-col justify-between rounded-xl p-5"
         data-name={repo.name.toLowerCase()}
-        data-desc={(repo.description || '').toLowerCase()}
+        data-desc={repo.resolvedDescription.toLowerCase()}
         data-lang={repo.language}
         data-stars={repo.stars}
         data-updated={repo.updatedAt}
@@ -429,13 +626,23 @@ const topLanguages = snapshot.languages.slice(0, 4);
           </div>
 
           <p class="mt-2 line-clamp-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-            {repo.description || (isFa ? 'بدون توضیحات در مخزن گیت‌هاب.' : 'No repository description provided.')}
+            {repo.resolvedDescription}
           </p>
         </div>
 
         <div class="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-[11px] font-mono text-[var(--text-muted)]">
           <span class="ltr-isolate">{repo.language}</span>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2.5">
+            {repo.homepage && (
+              <a
+                href={repo.homepage}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--text-secondary)] hover:text-[var(--accent-cyan)]"
+              >
+                {isFa ? 'دمو' : 'Demo'} ↗
+              </a>
+            )}
             {repo.featuredSlug && (
               <a
                 href={`${projectBase}${repo.featuredSlug}/`}
@@ -456,44 +663,10 @@ const topLanguages = snapshot.languages.slice(0, 4);
   </div>
 </section>
 
-<!-- PRACTICAL SKILLS MATRIX -->
-<section id="skills" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-12">
-  <div class="mb-8">
-    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-      {copy.sections.skillsTitle}
-    </h2>
-    <p class="mt-1 text-sm text-[var(--text-secondary)]">
-      {copy.sections.skillsSub}
-    </p>
-  </div>
-
-  <div class="space-y-4">
-    {copy.skills.map((group) => (
-      <div class="surface-card overflow-hidden rounded-2xl">
-        <div class="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-5 py-3 text-xs font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
-          {group.domain}
-        </div>
-        <div class="divide-y divide-[var(--border-subtle)]">
-          {group.items.map((item) => (
-            <div class="grid grid-cols-1 gap-2 px-5 py-3.5 sm:grid-cols-12 sm:gap-4">
-              <div class="font-mono text-xs font-semibold text-[var(--text-primary)] sm:col-span-4">
-                {item.tool}
-              </div>
-              <div class="text-sm text-[var(--text-secondary)] sm:col-span-8">
-                {item.evidence}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    ))}
-  </div>
-</section>
-
-<!-- ABOUT ME -->
-<section id="about" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-12">
+<!-- ABOUT -->
+<section id="about" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-14">
   <div class="mb-6">
-    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.75rem]">
       {copy.sections.aboutTitle}
     </h2>
     <p class="mt-1 text-sm text-[var(--text-secondary)]">
@@ -502,30 +675,31 @@ const topLanguages = snapshot.languages.slice(0, 4);
   </div>
 
   <div class="surface-card rounded-2xl p-6 sm:p-8">
-    <div class="max-w-3xl space-y-4 text-sm leading-7 text-[var(--text-secondary)] sm:text-[15px]">
-      {copy.aboutParagraphs.map((p) => (
-        <p>{p}</p>
-      ))}
-    </div>
+    <p class="max-w-3xl text-sm leading-7 text-[var(--text-secondary)] sm:text-[15px]">
+      {copy.aboutParagraph}
+    </p>
   </div>
 </section>
 
 <!-- CONTACT SECTION -->
-<section id="contact" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-12">
-  <div class="mb-6">
-    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+<section id="contact" class="scroll-mt-20 border-t border-[var(--border-subtle)] py-14">
+  <div class="mb-6 max-w-2xl">
+    <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.75rem]">
       {copy.sections.contactTitle}
     </h2>
-    <p class="mt-1 text-sm text-[var(--text-secondary)]">
+    <p class="mt-1.5 text-sm text-[var(--text-secondary)]">
       {copy.sections.contactSub}
     </p>
   </div>
 
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-    <div class="surface-card rounded-2xl p-5">
-      <div class="text-xs text-[var(--text-muted)]">{copy.contact.emailLabel}</div>
-      <div class="mt-1 font-mono text-sm font-semibold text-[var(--text-primary)] break-all ltr-isolate">
-        {SITE_CONFIG.email}
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- Email -->
+    <div class="surface-card flex flex-col justify-between rounded-2xl p-5">
+      <div>
+        <div class="text-xs text-[var(--text-muted)]">{copy.contact.emailLabel}</div>
+        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--text-primary)] break-all ltr-isolate">
+          {SITE_CONFIG.email}
+        </div>
       </div>
       <div class="mt-4 flex items-center gap-2">
         <button
@@ -544,29 +718,57 @@ const topLanguages = snapshot.languages.slice(0, 4);
       </div>
     </div>
 
-    <div class="surface-card rounded-2xl p-5">
-      <div class="text-xs text-[var(--text-muted)]">{copy.contact.githubLabel}</div>
-      <div class="mt-1 font-mono text-sm font-semibold text-[var(--text-primary)] ltr-isolate">
-        github.com/parsa84-pb
+    <!-- Telegram -->
+    <div class="surface-card flex flex-col justify-between rounded-2xl p-5">
+      <div>
+        <div class="text-xs text-[var(--text-muted)]">{copy.contact.telegramLabel}</div>
+        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--text-primary)] ltr-isolate">
+          {SITE_CONFIG.telegramHandle}
+        </div>
+      </div>
+      <div class="mt-4">
+        <a
+          href={SITE_CONFIG.telegramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] transition-colors"
+        >
+          <span>{copy.contact.telegramCta}</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- GitHub -->
+    <div class="surface-card flex flex-col justify-between rounded-2xl p-5">
+      <div>
+        <div class="text-xs text-[var(--text-muted)]">{copy.contact.githubLabel}</div>
+        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--text-primary)] ltr-isolate">
+          github.com/parsa84-pb
+        </div>
       </div>
       <div class="mt-4">
         <a
           href={SITE_CONFIG.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] transition-colors"
         >
-          {copy.hero.ctaGithub} ↗
+          <span>@parsa84-pb</span>
+          <span>↗</span>
         </a>
       </div>
     </div>
 
-    <div class="surface-card rounded-2xl p-5">
-      <div class="text-xs text-[var(--text-muted)]">{copy.contact.locationLabel}</div>
-      <div class="mt-1 text-sm font-semibold text-[var(--text-primary)]">
-        {copy.contact.locationValue}
+    <!-- Location -->
+    <div class="surface-card flex flex-col justify-between rounded-2xl p-5">
+      <div>
+        <div class="text-xs text-[var(--text-muted)]">{copy.contact.locationLabel}</div>
+        <div class="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
+          {copy.contact.locationValue}
+        </div>
       </div>
-      <p class="mt-3 text-xs text-[var(--text-secondary)]">
+      <p class="mt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
         {copy.contact.availability}
       </p>
     </div>

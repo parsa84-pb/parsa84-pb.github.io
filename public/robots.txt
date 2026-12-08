@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://parsa84-pb.github.io/Parsa-Bishe.github.io/sitemap-index.xml
+Sitemap: https://parsa84-pb.github.io/sitemap-index.xml

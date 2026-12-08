@@ -2,9 +2,11 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Single constants for site URL & base path — set BASE_PATH = '' for root or custom domain
+const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1];
 export const SITE_URL = 'https://parsa84-pb.github.io';
-export const BASE_PATH = '/Parsa-Bishe.github.io';
+export const BASE_PATH =
+  process.env.SITE_BASE_PATH ??
+  (repoName === 'parsa84-pb.github.io' ? '' : repoName ? `/${repoName}` : '');
 
 export default defineConfig({
   site: SITE_URL,
@@ -19,6 +21,12 @@ export default defineConfig({
           en: 'en',
           fa: 'fa',
         },
+      },
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        if (pathname.includes('404')) return false;
+        if (pathname === `${BASE_PATH}/en/` || pathname === '/en/') return false;
+        return true;
       },
     }),
   ],

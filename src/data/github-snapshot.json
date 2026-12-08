@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-11-28T11:30:36.321Z",
+  "syncedAt": "2026-12-08T06:58:54.273Z",
   "username": "parsa84-pb",
   "name": "Parsa Bishe",
   "avatarUrl": "https://avatars.githubusercontent.com/u/58140172?v=4",
   "profileUrl": "https://github.com/parsa84-pb",
   "stats": {
-    "publicRepos": 11,
-    "listedRepos": 10,
-    "totalStars": 7,
-    "followers": 2,
+    "publicRepos": 13,
+    "listedRepos": 12,
+    "totalStars": 12,
+    "followers": 4,
     "memberSince": 2019
   },
   "languages": [
     {
       "name": "Python",
-      "bytes": 67849790,
-      "percent": 91.3
+      "bytes": 67874058,
+      "percent": 91.1
     },
     {
       "name": "C",
@@ -24,17 +24,17 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 878118,
+      "bytes": 912020,
       "percent": 1.2
     },
     {
       "name": "HTML",
-      "bytes": 609847,
+      "bytes": 609887,
       "percent": 0.8
     },
     {
       "name": "CSS",
-      "bytes": 561416,
+      "bytes": 564180,
       "percent": 0.8
     },
     {
@@ -55,17 +55,59 @@
   ],
   "repos": [
     {
+      "name": "parsa84-pb.github.io",
+      "description": "",
+      "htmlUrl": "https://github.com/parsa84-pb/parsa84-pb.github.io",
+      "homepage": "https://parsa84-pb.github.io/",
+      "language": "Astro",
+      "topics": [],
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "updatedAt": "2026-12-07T13:07:00Z",
+      "createdAt": "2026-11-28T11:35:16Z",
+      "featuredSlug": null
+    },
+    {
+      "name": "BBCsports-text-rnn-classifier",
+      "description": "A production-grade NLP pipeline comparing LSTM and GRU architectures on the BBCSport dataset, featuring advanced preprocessing, OOD stress-testing, and rigorous ablation studies. (PyTorch)",
+      "htmlUrl": "https://github.com/parsa84-pb/BBCsports-text-rnn-classifier",
+      "homepage": "",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "updatedAt": "2026-06-16T12:29:41Z",
+      "createdAt": "2026-06-16T12:05:31Z",
+      "featuredSlug": "bbcsport-rnn-classifier"
+    },
+    {
       "name": "classification-front",
       "description": "",
       "htmlUrl": "https://github.com/parsa84-pb/classification-front",
       "homepage": "",
       "language": "JavaScript",
       "topics": [],
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "fork": false,
-      "updatedAt": "2026-07-01T21:49:57Z",
+      "updatedAt": "2026-12-06T19:28:59Z",
       "createdAt": "2026-06-23T12:04:08Z",
+      "featuredSlug": null
+    },
+    {
+      "name": "register",
+      "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
+      "htmlUrl": "https://github.com/parsa84-pb/register",
+      "homepage": "https://is-a.dev",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 1,
+      "forks": 0,
+      "fork": true,
+      "updatedAt": "2026-11-28T11:51:17Z",
+      "createdAt": "2026-11-28T11:50:52Z",
       "featuredSlug": null
     },
     {
@@ -78,23 +120,9 @@
       "stars": 1,
       "forks": 0,
       "fork": false,
-      "updatedAt": "2026-06-23T16:32:19Z",
+      "updatedAt": "2026-12-06T19:23:45Z",
       "createdAt": "2026-06-23T16:14:09Z",
       "featuredSlug": "multimodal-ai-classifier"
-    },
-    {
-      "name": "BBCsports-text-rnn-classifier",
-      "description": "A production-grade NLP pipeline comparing LSTM and GRU architectures on the BBCSport dataset, featuring advanced preprocessing, OOD stress-testing, and rigorous ablation studies. (PyTorch)",
-      "htmlUrl": "https://github.com/parsa84-pb/BBCsports-text-rnn-classifier",
-      "homepage": "",
-      "language": "Jupyter Notebook",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "fork": false,
-      "updatedAt": "2026-06-16T12:29:41Z",
-      "createdAt": "2026-06-16T12:05:31Z",
-      "featuredSlug": "bbcsport-rnn-classifier"
     },
     {
       "name": "ieee754-fpu-vhdl",

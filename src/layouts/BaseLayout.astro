@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import { SITE_CONFIG, withBase } from '../data/site-config';
 import { SITE_CONTENT, type Locale } from '../data/content';
-import { CASE_STUDIES } from '../data/projects';
+import { CASE_STUDIES, type CaseStudy } from '../data/projects';
+import { LIVE_APPS } from '../data/live-apps';
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,9 @@ interface Props {
   alternateEnPath: string;
   alternateFaPath: string;
   isHome?: boolean;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  caseStudy?: CaseStudy;
 }
 
 const {
@@ -22,26 +26,35 @@ const {
   alternateEnPath,
   alternateFaPath,
   isHome = false,
+  ogType = isHome ? 'website' : 'article',
+  noindex = false,
+  caseStudy,
 } = Astro.props;
 
 const copy = SITE_CONTENT[locale];
 const pageTitle = title || copy.seo.title;
 const pageDescription = description || copy.seo.description;
 const dir = locale === 'fa' ? 'rtl' : 'ltr';
+const isFa = locale === 'fa';
 
 const canonicalUrl = new URL(withBase(canonicalPath), SITE_CONFIG.siteUrl).toString();
 const enUrl = new URL(withBase(alternateEnPath), SITE_CONFIG.siteUrl).toString();
 const faUrl = new URL(withBase(alternateFaPath), SITE_CONFIG.siteUrl).toString();
-const ogImageUrl = new URL(SITE_CONFIG.portraitOgPath, SITE_CONFIG.siteUrl).toString();
+const ogImagePath = isFa ? SITE_CONFIG.ogFaPath : SITE_CONFIG.ogEnPath;
+const ogImageUrl = new URL(ogImagePath, SITE_CONFIG.siteUrl).toString();
 const portraitUrl = new URL(SITE_CONFIG.portraitPath, SITE_CONFIG.siteUrl).toString();
+const ogSiteName = isFa ? 'پارسا بیشه | پورتفولیوی مهندسی' : 'Parsa Bishe — Engineering Portfolio';
+const ogLocaleAlternate = isFa ? 'en_US' : 'fa_IR';
 
 const switchHref = withBase(locale === 'en' ? alternateFaPath : alternateEnPath);
 const homeHref = withBase(locale === 'en' ? '/' : '/fa/');
+const homeAbsoluteUrl = isFa ? faUrl : enUrl;
+const projectsSectionUrl = `${homeAbsoluteUrl}#projects`;
 
 const sameAsLinks = [
   SITE_CONFIG.social.github,
-  SITE_CONFIG.social.linkedin,
   SITE_CONFIG.social.telegram,
+  SITE_CONFIG.social.linkedin,
 ].filter((v): v is string => Boolean(v));
 
 const jsonLd = {
@@ -51,15 +64,15 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${SITE_CONFIG.siteUrl}/#website`,
       url: SITE_CONFIG.siteUrl,
-      name: locale === 'fa' ? 'پارسا بیشه | Parsa Bishe' : 'Parsa Bishe — Engineering Portfolio',
-      inLanguage: [locale === 'fa' ? 'fa-IR' : 'en-US'],
+      name: ogSiteName,
+      inLanguage: isFa ? 'fa-IR' : 'en-US',
     },
     {
       '@type': 'Person',
       '@id': `${SITE_CONFIG.siteUrl}/#person`,
-      name: locale === 'fa' ? 'پارسا بیشه' : 'Parsa Bishe',
-      alternateName: ['پارسا بیشه', 'Parsa Bishe', 'Parsa Bisheh', 'parsa84-pb'],
-      url: SITE_CONFIG.siteUrl,
+      name: 'Parsa Bishe',
+      alternateName: ['پارسا بیشه', 'Parsa Bisheh', 'parsa84-pb'],
+      url: `${SITE_CONFIG.siteUrl}/`,
       image: portraitUrl,
       email: `mailto:${SITE_CONFIG.email}`,
       jobTitle: copy.seo.jobTitle,
@@ -80,16 +93,15 @@ const jsonLd = {
       },
       sameAs: sameAsLinks,
       knowsAbout: [
+        'Django REST Framework',
+        'React',
         'PyTorch',
         'Deep Learning',
         'Computer Vision',
         'VHDL',
         'Embedded Systems',
         'C++',
-        'Django REST Framework',
-        'React',
         'Linux',
-        'GPU Benchmarking',
       ],
     },
     ...(isHome
@@ -99,31 +111,121 @@ const jsonLd = {
             '@id': `${canonicalUrl}#profilepage`,
             url: canonicalUrl,
             name: pageTitle,
+            description: pageDescription,
             mainEntity: { '@id': `${SITE_CONFIG.siteUrl}/#person` },
-            inLanguage: locale === 'fa' ? 'fa-IR' : 'en-US',
+            inLanguage: isFa ? 'fa-IR' : 'en-US',
+          },
+        ]
+      : []),
+    ...(caseStudy
+      ? [
+          {
+            '@type': 'SoftwareSourceCode',
+            '@id': `${canonicalUrl}#software`,
+            name: caseStudy[locale].title,
+            description: pageDescription,
+            url: canonicalUrl,
+            codeRepository: caseStudy.repoUrl,
+            programmingLanguage: caseStudy.programmingLanguages,
+            keywords: caseStudy.stack.join(', '),
+            datePublished: caseStudy.year,
+            inLanguage: isFa ? 'fa-IR' : 'en-US',
+            image: ogImageUrl,
+            author: { '@id': `${SITE_CONFIG.siteUrl}/#person` },
+            mainEntityOfPage: canonicalUrl,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: isFa ? 'خانه' : 'Home',
+                item: homeAbsoluteUrl,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: copy.nav.projects,
+                item: projectsSectionUrl,
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: caseStudy[locale].title,
+                item: canonicalUrl,
+              },
+            ],
           },
         ]
       : []),
   ],
 };
 
+const navLinks = [
+  { href: `${homeHref}#live-work`, label: copy.nav.liveWork },
+  { href: `${homeHref}#projects`, label: copy.nav.projects },
+  { href: `${homeHref}#experience`, label: copy.nav.experience },
+  { href: `${homeHref}#repos`, label: copy.nav.repos },
+  { href: `${homeHref}#skills`, label: copy.nav.skills },
+  { href: `${homeHref}#about`, label: copy.nav.about },
+  { href: `${homeHref}#contact`, label: copy.nav.contact },
+];
+
 const paletteItems = [
-  { id: 'projects', label: copy.nav.projects, group: copy.commandPalette.groups.navigation, href: `${homeHref}#projects` },
-  { id: 'experience', label: copy.nav.experience, group: copy.commandPalette.groups.navigation, href: `${homeHref}#experience` },
-  { id: 'repos', label: copy.nav.repos, group: copy.commandPalette.groups.navigation, href: `${homeHref}#repos` },
-  { id: 'skills', label: copy.nav.skills, group: copy.commandPalette.groups.navigation, href: `${homeHref}#skills` },
-  { id: 'about', label: copy.nav.about, group: copy.commandPalette.groups.navigation, href: `${homeHref}#about` },
-  { id: 'contact', label: copy.nav.contact, group: copy.commandPalette.groups.navigation, href: `${homeHref}#contact` },
+  ...navLinks.map((n, idx) => ({
+    id: `nav-${idx}`,
+    label: n.label,
+    group: copy.commandPalette.groups.navigation,
+    href: n.href,
+  })),
+  ...LIVE_APPS.map((app) => ({
+    id: `live-${app.id}`,
+    label: `${app[locale].title} (${app.domainLabel})`,
+    group: copy.nav.liveWork,
+    href: app.liveUrl,
+    external: true,
+  })),
   ...CASE_STUDIES.map((cs) => ({
     id: `cs-${cs.slug}`,
     label: cs[locale].title,
     group: copy.commandPalette.groups.projects,
     href: withBase(locale === 'en' ? `/en/projects/${cs.slug}/` : `/fa/projects/${cs.slug}/`),
   })),
-  { id: 'act-lang', label: `${locale === 'en' ? 'Switch to Persian (فارسی)' : 'Switch to English (EN)'}`, group: copy.commandPalette.groups.actions, action: 'switch-lang', href: switchHref },
-  { id: 'act-theme', label: copy.nav.themeToggleLabel, group: copy.commandPalette.groups.actions, action: 'toggle-theme' },
-  { id: 'act-email', label: `${copy.sections.copyEmail}: ${SITE_CONFIG.email}`, group: copy.commandPalette.groups.actions, action: 'copy-email' },
-  { id: 'act-github', label: 'GitHub (@parsa84-pb)', group: copy.commandPalette.groups.actions, href: SITE_CONFIG.githubUrl, external: true },
+  {
+    id: 'act-lang',
+    label: locale === 'en' ? 'Switch to Persian (فارسی)' : 'Switch to English (EN)',
+    group: copy.commandPalette.groups.actions,
+    action: 'switch-lang',
+    href: switchHref,
+  },
+  {
+    id: 'act-theme',
+    label: copy.nav.themeToggleLabel,
+    group: copy.commandPalette.groups.actions,
+    action: 'toggle-theme',
+  },
+  {
+    id: 'act-email',
+    label: `${copy.sections.copyEmail}: ${SITE_CONFIG.email}`,
+    group: copy.commandPalette.groups.actions,
+    action: 'copy-email',
+  },
+  {
+    id: 'act-telegram',
+    label: `Telegram (${SITE_CONFIG.telegramHandle})`,
+    group: copy.commandPalette.groups.actions,
+    href: SITE_CONFIG.telegramUrl,
+    external: true,
+  },
+  {
+    id: 'act-github',
+    label: 'GitHub (@parsa84-pb)',
+    group: copy.commandPalette.groups.actions,
+    href: SITE_CONFIG.githubUrl,
+    external: true,
+  },
 ];
 ---
 
@@ -135,6 +237,10 @@ const paletteItems = [
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="author" content="Parsa Bishe" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {SITE_CONFIG.googleSiteVerification && (
+      <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />
+    )}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
@@ -142,22 +248,28 @@ const paletteItems = [
     <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <!-- OpenGraph & Twitter -->
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={ogSiteName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={copy.seo.ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={copy.seo.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={copy.seo.ogImageAlt} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -176,8 +288,8 @@ const paletteItems = [
       })();
     </script>
   </head>
-  <body class="selection:bg-cyan-500/30 selection:text-cyan-200">
-    <!-- Top Signal Bar -->
+  <body class="selection:bg-cyan-500/25 selection:text-[var(--accent-cyan)]">
+    <!-- Top Accent Line -->
     <div class="h-0.5 w-full bg-gradient-to-r from-cyan-500 via-sky-400 to-amber-500"></div>
 
     <!-- Sticky Navbar -->
@@ -188,7 +300,7 @@ const paletteItems = [
         aria-label="Primary"
         class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
       >
-        <a href={homeHref} class="flex items-center gap-2.5 group">
+        <a href={homeHref} class="flex items-center gap-2.5 group shrink-0">
           <img
             src={withBase('/favicon.svg')}
             alt="PB"
@@ -206,13 +318,12 @@ const paletteItems = [
           </div>
         </a>
 
-        <div class="hidden md:flex items-center gap-5 text-sm font-medium text-[var(--text-secondary)]">
-          <a href={`${homeHref}#projects`} class="hover:text-[var(--accent-cyan)] transition-colors">{copy.nav.projects}</a>
-          <a href={`${homeHref}#experience`} class="hover:text-[var(--accent-cyan)] transition-colors">{copy.nav.experience}</a>
-          <a href={`${homeHref}#repos`} class="hover:text-[var(--accent-cyan)] transition-colors">{copy.nav.repos}</a>
-          <a href={`${homeHref}#skills`} class="hover:text-[var(--accent-cyan)] transition-colors">{copy.nav.skills}</a>
-          <a href={`${homeHref}#about`} class="hover:text-[var(--accent-cyan)] transition-colors">{copy.nav.about}</a>
-          <a href={`${homeHref}#contact`} class="hover:text-[var(--accent-cyan)] transition-colors">{copy.nav.contact}</a>
+        <div class="hidden lg:flex items-center gap-5 text-[13px] font-medium text-[var(--text-secondary)]">
+          {navLinks.map((link) => (
+            <a href={link.href} class="hover:text-[var(--accent-cyan)] transition-colors whitespace-nowrap">
+              {link.label}
+            </a>
+          ))}
         </div>
 
         <div class="flex items-center gap-2">
@@ -252,23 +363,77 @@ const paletteItems = [
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
             </svg>
           </button>
+
+          <button
+            id="mobile-nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label={isFa ? 'باز کردن منو' : 'Toggle menu'}
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] lg:hidden cursor-pointer"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
         </div>
       </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-nav-drawer"
+        class="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3 lg:hidden"
+      >
+        <div class="flex flex-wrap gap-2">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="mobile-nav-link rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
     </header>
 
     <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <slot />
     </main>
 
-    <footer class="mt-16 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/60">
-      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div class="flex items-center gap-2">
+    <footer class="mt-16 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 text-xs text-[var(--text-muted)] md:flex-row md:items-center md:justify-between sm:px-6">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="font-semibold text-[var(--text-secondary)]">{copy.nav.brand}</span>
           <span>·</span>
           <span>{copy.footer.builtWith}</span>
         </div>
-        <div class="flex items-center gap-3">
-          <span>{copy.footer.shortcutsHint}</span>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href={SITE_CONFIG.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[var(--accent-cyan)] transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href={SITE_CONFIG.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[var(--accent-cyan)] transition-colors"
+          >
+            Telegram
+          </a>
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            class="hover:text-[var(--accent-cyan)] transition-colors"
+          >
+            Email
+          </a>
+          <span class="hidden sm:inline text-[var(--border-strong)]">|</span>
+          <span class="hidden sm:inline">{copy.footer.shortcutsHint}</span>
         </div>
       </div>
     </footer>
@@ -312,7 +477,7 @@ const paletteItems = [
     >
       <div class="w-full max-w-sm rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 shadow-2xl">
         <div class="mb-3 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-[var(--text-primary)]">{copy.commandPalette.shortcutsTitle}</h3>
+          <p class="text-sm font-bold text-[var(--text-primary)]">{copy.commandPalette.shortcutsTitle}</p>
           <button id="shortcuts-close" type="button" class="kbd-chip cursor-pointer">Esc</button>
         </div>
         <ul class="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -336,6 +501,8 @@ const paletteItems = [
       (function () {
         var root = document.documentElement;
         var themeBtn = document.getElementById('theme-toggle-btn');
+        var mobileToggle = document.getElementById('mobile-nav-toggle');
+        var mobileDrawer = document.getElementById('mobile-nav-drawer');
         var paletteModal = document.getElementById('cmd-palette-modal');
         var paletteTrigger = document.getElementById('cmd-palette-trigger');
         var paletteInput = document.getElementById('cmd-palette-input');
@@ -344,6 +511,19 @@ const paletteItems = [
         var shortcutsClose = document.getElementById('shortcuts-close');
         var toastEl = document.getElementById('global-toast');
         var langLink = document.getElementById('lang-switch-link');
+
+        if (mobileToggle && mobileDrawer) {
+          mobileToggle.addEventListener('click', function () {
+            var isHidden = mobileDrawer.classList.toggle('hidden');
+            mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+          });
+          mobileDrawer.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileDrawer.classList.add('hidden');
+              mobileToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
 
         function showToast(msg) {
           if (!toastEl) return;
@@ -406,14 +586,15 @@ const paletteItems = [
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className =
-              'flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-xs transition-colors cursor-pointer ' +
+              'flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-start text-xs transition-colors cursor-pointer ' +
               (idx === activeIndex
                 ? 'bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]'
                 : 'text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]');
             var labelSpan = document.createElement('span');
+            labelSpan.className = 'truncate';
             labelSpan.textContent = item.label;
             var groupSpan = document.createElement('span');
-            groupSpan.className = 'text-[10px] text-[var(--text-muted)]';
+            groupSpan.className = 'shrink-0 text-[10px] text-[var(--text-muted)]';
             groupSpan.textContent = item.group;
             btn.appendChild(labelSpan);
             btn.appendChild(groupSpan);

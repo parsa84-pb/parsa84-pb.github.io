@@ -21,11 +21,13 @@ const faPath = `/fa/projects/${project.slug}/`;
 
 <BaseLayout
   locale="en"
-  title={`${project.en.title} — Parsa Bishe`}
-  description={project.en.summary}
+  title={project.en.seoTitle}
+  description={project.en.seoDescription}
   canonicalPath={enPath}
   alternateEnPath={enPath}
   alternateFaPath={faPath}
+  ogType="article"
+  caseStudy={project}
 >
   <ProjectDetail project={project} locale="en" />
 </BaseLayout>
