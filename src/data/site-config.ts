@@ -1,5 +1,4 @@
-const rawBase = import.meta.env.BASE_URL || '/';
-export const BASE_PATH = rawBase === '/' ? '' : rawBase.replace(/\/$/, '');
+export const BASE_PATH = '';
 
 export function withBase(path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
@@ -19,7 +18,7 @@ export const SITE_CONFIG = {
   portraitOgPath: withBase('/images/portrait.jpg'),
   ogEnPath: withBase('/og-en.png'),
   ogFaPath: withBase('/og-fa.png'),
-  googleSiteVerification: '' as string,
+  googleSiteVerification: 'WoNSMcfy9yZ6Co-l7hcWELmIHA8W1ZTxUqphfkex5hY' as string,
   resumePath: withBase('/resume/parsa-bishe-fa.pdf'),
   showResumeDownload: true,
   social: {
